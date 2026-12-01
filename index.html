@@ -4,30 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#151b26">
-  <meta name="description" content="从十八岁走到退休，在十二个平凡的日子里做选择。这一生，你可以改写其中一件事。">
+  <meta name="description" content="木工、电台和渡口，三本独立的人生手记。每本从十八岁走到退休，选择会改变你遇见的事，一生可以反悔一次。">
   <title>这辈子，只能后悔一次</title>
   <link rel="icon" href="./assets/hourglass.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/station.webp" as="image">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
   <link rel="stylesheet" href="./journal.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./story-shelf.css">
+  <script type="module" src="./app.js?v=2"></script>
 </head>
 <body>
-  <a class="skip" href="#decision-title">跳到当前选择</a>
+  <a class="skip" id="skip" href="#shelf-title">跳到故事选择</a>
   <header class="masthead">
     <div class="container mast-inner">
       <div class="brand"><img alt="" src="./assets/hourglass.svg" width="35" height="40"><h1>这辈子，<span>只能后悔一次</span></h1></div>
       <div class="header-actions">
+        <button class="top-button" id="shelf-button" hidden>选故事</button>
         <button class="top-button" id="sound" aria-label="开启音效" aria-pressed="false"></button>
-        <button class="top-button journal-button" id="book"></button>
+        <button class="top-button journal-button" id="book" hidden></button>
       </div>
     </div>
   </header>
-  <main class="container" id="game">
+  <main class="container" id="story-shelf"></main>
+  <main class="container" id="game" hidden>
     <div class="chapter-bar"><div class="chapter-left"><span class="chapter-no" id="chapter-no"></span><span class="chapter-rule"></span><h2 id="chapter-title"></h2></div><div class="chapter-count"><span class="frame-icon" aria-hidden="true"></span><span id="scene-counter"></span></div></div>
     <div class="game-grid">
       <figure class="scenery" id="scenery">
-        <img id="scene-image" class="scene-image" src="./assets/station.webp" alt="清晨，小城火车站里一对父子在绿皮火车旁等候。">
+        <img id="scene-image" class="scene-image" alt="">
         <div class="scene-shade"></div>
         <div class="place-tag" id="place"></div>
         <span class="scene-corner corner-tr" aria-hidden="true"></span><span class="scene-corner corner-bl" aria-hidden="true"></span>

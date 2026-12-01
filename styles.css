@@ -53,3 +53,11 @@ button:disabled{cursor:default}
 @media(max-width:420px){.container{width:calc(100% - 24px)}.header-actions{gap:5px}.brand h1{font-size:.93rem}.brand{gap:6px}.top-button{min-width:36px}.journal-button span{display:none}.journal-button svg{width:19px}.scenery{height:clamp(151px,44vw,178px)}.decision{padding:14px 17px 16px}.regret strong,.journey-head h2{font-size:.94rem}.option{gap:12px}}
 @media(prefers-reduced-motion:no-preference){.appear #paper-content{animation:ink-in .22s ease-out}@keyframes ink-in{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}}
 .response-object{display:flex;align-items:center;gap:10px;background:#ebe4d4;border:1px dashed #bcaf98;border-radius:4px;padding:10px 12px;color:#796959;font-size:.79rem}.response-object strong{color:#5b493a;margin-left:6px;font-weight:600}.response-object svg{flex:none}
+[hidden]{display:none!important}
+.branch-origin{display:flex;align-items:center;gap:6px;margin:0 0 8px;color:var(--rust);font-size:.78rem;line-height:1.5}
+.branch-origin svg{flex:none}
+.text-action{border:0;background:transparent;color:#725344;text-decoration:underline;text-underline-offset:.18em;padding:6px;min-height:40px}
+#shelf-button{white-space:nowrap}
+@media(max-width:460px){#shelf-button{gap:0;padding:0 7px;font-size:.79rem}.brand h1{letter-spacing:0}}
+@media(max-width:355px){.mast-inner{gap:4px}.brand h1{font-size:.83rem}.brand{gap:4px}.header-actions{gap:3px}#shelf-button svg{display:none}}
+.running-story{padding-left:7px;border-left:1px solid #bda995;color:#786655;font-size:.76rem;letter-spacing:.02em}

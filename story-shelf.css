@@ -1,0 +1,103 @@
+#story-shelf {padding-block: clamp(26px, 4.5vw, 66px) 36px}
+.shelf-intro {margin-bottom: clamp(20px, 2.4vw, 35px)}
+.shelf-intro h2 {
+  color: var(--cream);
+  font: 750 clamp(1.88rem, 3.1vw, 2.8rem)/1.4 var(--serif);
+  letter-spacing: .065em;
+  margin: 0;
+}
+.shelf-intro h2:focus {outline: none}
+.shelf-intro p {color: #bbc0ca; font-size: 1rem; line-height: 1.75; margin: 7px 0 0}
+.shelf-grid {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(15px, 1.8vw, 25px)}
+.shelf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #5d5760;
+  border-radius: 7px;
+  background: var(--cream);
+  box-shadow: 0 5px 20px #080c122d;
+}
+.shelf-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.42;
+  background: #323748;
+  border-radius: 6px 6px 0 0;
+}
+.shelf-cover img {display: block; width: 100%; height: 100%; object-fit: cover}
+.shelf-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #fff2, inset 0 -1px 0 #171c26aa;
+}
+.shelf-state {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 3px 9px;
+  border: 1px solid #ddd1c36b;
+  border-radius: 3px;
+  background: #19202bef;
+  color: #fff1dd;
+  font-size: .8rem;
+  line-height: 1.55;
+  letter-spacing: .045em;
+}
+.shelf-paper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 1.85vw, 27px);
+  color: var(--ink);
+  background-image: radial-gradient(#77654618 .64px, transparent .75px);
+  background-size: 4px 4px;
+}
+.shelf-paper h3 {margin: 0; font: 800 clamp(1.45rem, 2.05vw, 2.04rem)/1.45 var(--serif); letter-spacing: .05em}
+.shelf-blurb {margin: 8px 0 20px; color: #564d43; font: 500 1rem/1.78 var(--serif); overflow-wrap: anywhere}
+.shelf-foot {display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; border-top: 1px dashed #bfb09a; padding-top: 15px}
+.shelf-enter {display: inline-flex; align-items: center; gap: 7px; padding: 0; min-height: 34px; color: #924b38; background: none; border: 0; font-size: 1rem; line-height: 1.45; font-weight: 700}
+.shelf-enter svg {flex: none}
+.shelf-enter::after {content:''; position:absolute; inset:0; z-index:1; border-radius:7px}
+.shelf-enter:focus-visible {outline: none}
+.shelf-enter:focus-visible::after {outline: 3px solid #f6ae8a; outline-offset: 3px}
+.shelf-progress {color: #6d6457; font-size: .82rem; text-align: right}
+@media (hover: hover) {
+  .shelf-card:hover {border-color: #cf9e83}
+  .shelf-card:hover .shelf-enter {text-decoration: underline; text-underline-offset: 4px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-cover img {transition: transform .25s ease-out}
+  @media (hover: hover) {.shelf-card:hover .shelf-cover img {transform: scale(1.025)}}
+}
+@media (max-width: 880px) and (min-width: 761px) {
+  .shelf-paper {padding: 15px}
+  .shelf-foot {flex-wrap: wrap; gap: 3px 8px}
+  .shelf-progress {font-size: .78rem}
+}
+@media (max-width: 760px) {
+  #story-shelf {padding-block: 24px 25px}
+  .shelf-intro {margin-bottom: 17px}
+  .shelf-intro h2 {font-size: 1.78rem}
+  .shelf-intro p {margin-top: 5px; font-size: .93rem}
+  .shelf-grid {grid-template-columns: 1fr; gap: 14px}
+  .shelf-card {display: grid; grid-template-columns: minmax(106px, 39%) 1fr}
+  .shelf-cover {aspect-ratio: auto; border-radius: 6px 0 0 6px}
+  .shelf-cover img {position: absolute; inset: 0}
+  .shelf-state {top: 10px; left: 9px; padding: 2px 6px; font-size: .74rem}
+  .shelf-paper {padding: 14px 15px 10px}
+  .shelf-paper h3 {font-size: 1.28rem}
+  .shelf-blurb {font-size: .91rem; line-height: 1.6; margin: 5px 0 10px}
+  .shelf-foot {padding-top: 6px; flex-wrap: wrap; gap: 0 7px}
+  .shelf-enter {font-size: .9rem; gap: 5px; min-height: 32px}
+  .shelf-progress {font-size: .76rem}
+}
+@media (max-width: 380px) {
+  .shelf-card {grid-template-columns: 31% 1fr}
+  .shelf-state {left: 5px; top: 7px; font-size:.71rem}
+  .shelf-paper {padding-inline: 11px}
+}

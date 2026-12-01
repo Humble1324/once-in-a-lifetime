@@ -6,7 +6,7 @@ function readLine(line, choices) {
   return typeof line === "function" ? line(choices) : (line || "");
 }
 
-export function setupJournal({ getState, onRewrite, onFinish, onRestart, scenes, icon }) {
+export function setupJournal({ getState, onRewrite, onFinish, onRestart, getScene, icon }) {
   const dialog = document.getElementById("journal-dialog");
   dialog.setAttribute("aria-labelledby", "journal-title");
   let activeIndex = null;
@@ -61,7 +61,7 @@ export function setupJournal({ getState, onRewrite, onFinish, onRestart, scenes,
       pictogram(state.rewritten || state.stage === "closed" ? "lock" : "feather", 15) +
       escapeText(status) + '</span></div>';
     const rows = state.choices.map((option, index) => {
-      const scene = scenes[index];
+      const scene = getScene(index);
       const marked = state.rewritten?.index === index;
       return '<li><button type="button" class="jn-entry" data-journal="detail" data-index="' + index + '">' +
         '<span class="jn-age">' + escapeText(scene.age) + '<small>岁</small></span>' +
@@ -88,7 +88,7 @@ export function setupJournal({ getState, onRewrite, onFinish, onRestart, scenes,
     if (!realIndex(index, state)) return list();
     view = "detail";
     activeIndex = index;
-    const scene = scenes[index];
+    const scene = getScene(index);
     const choice = scene.choices[state.choices[index]];
     const rewritten = state.rewritten?.index === index;
     let content = sceneHeading(scene) +
@@ -114,7 +114,7 @@ export function setupJournal({ getState, onRewrite, onFinish, onRestart, scenes,
     const index = activeIndex;
     if (!realIndex(index, state) || state.rewritten || state.stage === "closed") return list();
     view = "review";
-    const scene = scenes[index];
+    const scene = getScene(index);
     const from = state.choices[index];
     const content = sceneHeading(scene) +
       passage("原来的选择", scene.choices[from].label) +
@@ -127,8 +127,9 @@ export function setupJournal({ getState, onRewrite, onFinish, onRestart, scenes,
 
   function impacts(index, state, before) {
     const result = [];
-    for (let i = index + 1; i < state.choices.length; i++) {
-      const scene = scenes[i];
+    const pagesAlreadyWritten = state.rewritten.at ?? state.classicThrough;
+    for (let i = index + 1; i < pagesAlreadyWritten; i++) {
+      const scene = getScene(i);
       const choice = scene.choices[state.choices[i]];
       const lines = [
         [readLine(scene.intro, before.slice(0, i)), readLine(scene.intro, state.choices.slice(0, i))],
@@ -150,7 +151,7 @@ export function setupJournal({ getState, onRewrite, onFinish, onRestart, scenes,
     view = "effects";
     const { index, from, to } = state.rewritten;
     activeIndex = index;
-    const scene = scenes[index];
+    const scene = getScene(index);
     const before = state.choices.slice();
     before[index] = from;
     const changes = impacts(index, state, before);
@@ -176,8 +177,8 @@ export function setupJournal({ getState, onRewrite, onFinish, onRestart, scenes,
     if (getState().stage !== "closed") return;
     view = "restart";
     frame("再过一次人生？", "history",
-      '<p class="jn-prose jn-confirm-copy">从 18 岁重新开始，新的手记会覆盖这一生的进度。</p>',
-      button("close", "留在这里") + button("restart", "开启新的一生", true));
+      '<p class="jn-prose jn-confirm-copy">从 18 岁重新开始，会覆盖这本手记。其他故事的进度各自保留。</p>',
+      button("close", "留在这里") + button("restart", "重读这本手记", true));
   }
 
   dialog.addEventListener("click", (event) => {
