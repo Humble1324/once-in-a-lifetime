@@ -1,8 +1,11 @@
+import {cityStories} from './city-stories.js';
+
 const SCENE_COUNT = 12;
 const SAVE_KEYS = new Map([
   ["wood", "one-regret.life.v1"],
   ["radio", "one-regret.radio.v1"],
   ["ferry", "one-regret.ferry.v1"],
+  ...cityStories.map(({id}) => [id, `one-regret.${id}.v1`]),
 ]);
 
 export function saveKey(storyId = "wood") {

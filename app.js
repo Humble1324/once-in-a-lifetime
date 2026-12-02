@@ -2,13 +2,15 @@ import {SCENES as classicScenes} from './story.js';
 import {woodStory} from './wood.js';
 import {radioStory} from './radio.js';
 import {ferryStory} from './ferry.js';
-import {renderShelf} from './story-shelf.js';
-import {newGame, choose, advance, rewrite, closeBook, readExistingSave, writeSave, saveKey, sceneContext} from './engine.js?v=2';
+import {cityStories} from './city-stories.js';
+import {renderShelf} from './story-shelf.js?v=3';
+import {newGame, choose, advance, rewrite, closeBook, readExistingSave, writeSave, saveKey, sceneContext} from './engine.js?v=3';
 import {setupJournal} from './journal.js?v=2';
 import {icon} from './icons.js';
 
 const el = id => document.getElementById(id);
-const stories = [woodStory, radioStory, ferryStory];
+const classics = [woodStory, radioStory, ferryStory];
+const stories = [...classics, ...cityStories];
 const total = 12;
 const formatNumber = n => String(n).padStart(2,'0');
 const chapterNumbers = ['第一章','第二章','第三章','第四章'];
@@ -93,7 +95,7 @@ function showLocation(focus=false) {
     render(focus);
   } else {
     state=null;
-    renderShelf({element:el('story-shelf'),stories,getSave:storedGame,onSelect:navigateTo});
+    renderShelf({element:el('story-shelf'),classics,cities:cityStories,getSave:storedGame,onSelect:navigateTo});
     if(focus) el('shelf-title').focus({preventScroll:true});
   }
   if(focus) window.scrollTo({top:0,behavior:'instant'});
@@ -157,8 +159,9 @@ function renderRoute(index){
   }).join('');
 }
 function options(scene,index) {
-  return '<h2 id="decision-title" tabindex="-1">'+scene.title+'</h2>'+branchOrigin(index)+'<p class="story-copy">'+scene.intro(state.choices)+'</p><div class="choice-area"><p class="question">'+scene.question+'</p><div class="choices">'+
-    scene.choices.map((o,i)=>'<button class="option" data-option="'+i+'"><span class="opt-key" aria-hidden="true">'+(i?'B':'A')+'</span><span class="opt-text"><strong>'+o.label+'</strong><small>'+o.detail+'</small></span></button>').join('')+'</div></div>';
+  const question=scene.question ? '<p class="question">'+scene.question+'</p>' : '';
+  return '<h2 id="decision-title" tabindex="-1">'+scene.title+'</h2>'+branchOrigin(index)+'<p class="story-copy">'+scene.intro(state.choices)+'</p><div class="choice-area">'+question+'<div class="choices">'+
+    scene.choices.map((o,i)=>'<button class="option" data-option="'+i+'"><span class="opt-key" aria-hidden="true">'+(i?'B':'A')+'</span><span class="opt-text"><strong>'+o.label+'</strong>'+(o.detail?'<small>'+o.detail+'</small>':'')+'</span></button>').join('')+'</div></div>';
 }
 function response(scene,index) {
   const item=scene.choices[state.choices[index]];
