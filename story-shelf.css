@@ -101,3 +101,89 @@
   .shelf-state {left: 5px; top: 7px; font-size:.71rem}
   .shelf-paper {padding-inline: 11px}
 }
+
+.city-shelf {
+  margin-bottom: clamp(24px, 4vw, 50px);
+  border: 1px solid #6b5d5e;
+  border-radius: 7px;
+  background: #222735;
+  overflow: hidden;
+}
+.city-feature {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 210px;
+  padding: clamp(20px, 4vw, 46px);
+  background:
+    linear-gradient(90deg, #161b27f5 5%, #161b27cc 55%, #161b2750),
+    url("./assets/town.webp") 50% 54% / cover;
+}
+.city-feature h3 {
+  margin: 0;
+  color: var(--cream);
+  font: 790 clamp(1.55rem, 3.2vw, 2.85rem)/1.35 var(--serif);
+  letter-spacing: .06em;
+}
+.city-feature p {
+  margin: 9px 0 0;
+  max-width: 34ch;
+  color: #e1dbce;
+  font-size: .95rem;
+}
+.city-roll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex: none;
+  min-height: 46px;
+  padding: 8px 18px;
+  border: 1px solid #edc2ac;
+  border-radius: 4px;
+  background: #f1ddcc;
+  color: #563325;
+  font-weight: 750;
+}
+.city-roll:hover {background: #fff0de}
+.city-directory summary {
+  min-height: 48px;
+  padding: 11px clamp(16px, 4vw, 46px);
+  color: #eee3d1;
+  cursor: pointer;
+}
+.city-directory summary:focus-visible, .city-choice:focus-visible {
+  outline: 2px solid #f6ae8a;
+  outline-offset: -3px;
+}
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 clamp(12px, 4vw, 46px) 18px;
+}
+.city-choice {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 58px;
+  padding: 6px 11px;
+  border: 1px solid #5e5360;
+  border-radius: 4px;
+  background: #2a2c38;
+  text-align: left;
+}
+.city-choice:hover {border-color: #cd9d88; background: #353241}
+.city-choice-name {color: #f2e7d4; font-weight: 700}
+.city-choice-story {color: #c8c5cb; font-size: .8rem; overflow-wrap: anywhere}
+.classic-shelf-title {
+  margin: 0 0 14px;
+  color: var(--cream);
+  font: 750 clamp(1.25rem, 2vw, 1.75rem)/1.4 var(--serif);
+}
+@media (max-width: 640px) {
+  .city-feature {align-items: start; flex-direction: column; gap: 15px; min-height: 0}
+  .city-grid {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
